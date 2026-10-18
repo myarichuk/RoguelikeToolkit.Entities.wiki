@@ -52,14 +52,15 @@ Paths are relative to the **referencing file's directory**.
 ```yaml
 # orc.yaml
 Tags: [orc]
-Mount:
-  $ref: wolf.yaml            # embed wolf.yaml as a child template named by the key's file
-Stats:
-  $merge-ref: stats.yaml     # merge stats.yaml's components/tags/inherits into this template
+Rider:                       # an embedded child template...
+  $ref: wolf.yaml            # ...that embeds wolf.yaml (as a child named after the file)
+  $merge-ref: stats.yaml     # ...and merges stats.yaml's components/tags/inherits into "Rider"
 ```
 
-- `$ref` – embeds the referenced file as a child template.
-- `$merge-ref` – merges the referenced file into the template; existing values are not overridden.
+`$ref` / `$merge-ref` can appear at the top level of a file or inside any embedded template.
+
+- `$ref` – embeds the referenced file as a child template of the template it appears in.
+- `$merge-ref` – merges the referenced file into the template it appears in; existing values are not overridden.
 - Reference loops throw a `FailedToParseException` ("Cyclic template reference").
 - Any other `$`-prefixed meta-property is an error.
 
